@@ -1,19 +1,24 @@
-import styles from'./App.module.css'
-import foto1 from '/logo.jpg'
-import { useState} from 'react'
+import s from "./App.module.css";
+import ping from "/01.jpg";
+import { useState } from "react";
 
 function App() {
-const [qualAparece, setQualAparece] = useState('')
+  const [qualAparece, setQualAparece] = useState("");
 
-      console.log(qualAparece)
   return (
     <>
-      <h1 className={styles.titulo}>Ola</h1>
-      <img src={foto1} alt="imagem" />
-
-      <button onClick={()=> setQualAparece('texto')}>texto</button>
-      <button onClick={()=> setQualAparece('imagem')}>imagem</button>
+      {qualAparece === 'texto' && <h1 className={s.titulo}>Teste</h1>}
+      {qualAparece === 'imagem' && <img src={ping} alt="Foto de pinguins" />}
+      {qualAparece === 'outro' && <p>outro</p>}
+      {/* {qualAparece === "texto" ? <h1 className={s.titulo}>Teste</h1> : qualAparece === "outro" ? <p>outro</p> : qualAparece === "imagem" ? <img src={ping} alt="Foto de pinguins"/> : ""} */}
+      <br />
+      <button onClick={() => setQualAparece("texto")}>texto</button>
+      <br />
+      <button onClick={() => setQualAparece("imagem")}>imagem</button>
+      <br />
+      <button onClick={() => setQualAparece("outro")}>Outro Texto</button>
     </>
-  )
+  );
 }
-export default App
+
+export default App;
